@@ -1,0 +1,15 @@
+﻿using System.Linq.Expressions;
+
+namespace Universidade.Domain.Interfaces.Services
+{
+    public interface IBaseService<T>
+    {
+        Task<List<T>> ObterTodosAsync(Expression<Func<T, bool>> expression);
+        Task<List<T>> ObterTodosAsync();
+        Task<T> ObterAsync(Expression<Func<T, bool>> expression);
+        Task<T> ObterPorIdAsync(int id);
+        Task AdicionarAsync(T entity);
+        Task AlterarAsync(T entity);
+        Task DeletarAsync(int id);
+    }
+}
